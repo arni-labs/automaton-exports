@@ -1,0 +1,70 @@
+{
+  "app_id": "a1l5yfb10v8q",
+  "app_name": "Pulse",
+  "den_database": "production_a1l5yfb10v8q.otel_spans",
+  "alert_id": "~5d28faf5c337604b740f1a06ba65137c66a99f9e54b6c6bf0575f909a5c8d7cb",
+  "monitor": "bundle_broke (App bundles broken)",
+  "trace_ids": [
+    "01a21fa8a987761cbd7e2a32d7e634e4",
+    "01a22036359a778789bc80ed4cd04630"
+  ],
+  "narrative": "Live production S0 -> S1 -> S2 observability pipeline on top of raw DEN OTLP data. Monitor queries DEN every 5 minutes (1 minute for critical monitors), fires an Alert, System 1 (Jev) scores it in 900ms, and System 2 (Codex in a Tensorlake unikon-agent sandbox) queries DEN and posts the verified root cause back via Investigation.found.",
+  "spans": [
+    {
+      "at": "02:39:12.900Z",
+      "span": "door den POST 200",
+      "ms": 664,
+      "layer": "s0",
+      "detail": "System 0: Monitor queries production_platform.otel_spans/logs in DEN"
+    },
+    {
+      "at": "02:39:13.680Z",
+      "span": "Alert.open",
+      "ms": 378,
+      "layer": "s0",
+      "detail": "Deterministic threshold crossed (bundle_broke >= 1); Alert created in Triaging"
+    },
+    {
+      "at": "02:39:14.147Z",
+      "span": "wasm triage_door answered",
+      "ms": 900,
+      "layer": "s1",
+      "detail": "System 1 (Jev): scores real=0.63, investigate=0.73, severity=2.02/3"
+    },
+    {
+      "at": "02:39:15.048Z",
+      "span": "Alert.triaged",
+      "ms": 275,
+      "layer": "s1",
+      "detail": "Triaging -> Investigating (kernel invariant enforces severity in 0..3)"
+    },
+    {
+      "at": "02:39:16.117Z",
+      "span": "Investigation.begin",
+      "ms": 384,
+      "layer": "s2",
+      "detail": "System 2 Investigation record opened in Digging status"
+    },
+    {
+      "at": "03:32:34.720Z",
+      "span": "wasm s2_dispatch answered",
+      "ms": 6686,
+      "layer": "s2",
+      "detail": "Dispatches Codex inside Tensorlake unikon-agent sandbox with scoped run pass"
+    },
+    {
+      "at": "03:32:41.410Z",
+      "span": "Investigation.dispatched",
+      "ms": 382,
+      "layer": "s2",
+      "detail": "Dispatch recorded in Temper V2 WAL + bucket"
+    },
+    {
+      "at": "03:33:54.373Z",
+      "span": "Investigation.found",
+      "ms": 422,
+      "layer": "s2",
+      "detail": "Codex submits root cause + trace ID + next step (invariant: found_names_a_cause)"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "app_id": "a29uu3cl6038",
+  "app_name": "Seed",
+  "den_database": "production_a29uu3cl6038.otel_spans",
+  "trace_id": "01a21fc457ab7873a645dbd5e2b48fd7",
+  "window_utc": "2026-11-28T01:33:54.212Z .. 2026-11-28T01:34:13.409Z",
+  "narrative": "Live production turn of Seed acting as a Universal Constructor: model thinks via OpenRouter, runs a sandbox command in Tensorlake via computer_door, thinks again, then calls UniKon MCP directly through unikon_door to transition its own Briefing record (Briefing.archive_briefing) \u2014 all recorded as hash-chained Temper V2 moves and OTLP spans in DEN.",
+  "spans": [
+    {
+      "at": "01:33:54.212Z",
+      "span": "wasm turn_runner answered",
+      "ms": 5046,
+      "layer": "wasm",
+      "detail": "Invokes OpenRouter via sealed door"
+    },
+    {
+      "at": "01:33:54.470Z",
+      "span": "door openrouter POST 200",
+      "ms": 4472,
+      "layer": "door",
+      "detail": "Vault injects openrouter_api_key; module never sees key"
+    },
+    {
+      "at": "01:33:59.272Z",
+      "span": "Session.answered_tools",
+      "ms": 373,
+      "layer": "kernel",
+      "detail": "Thinking -> Calling (handler 8ms, timer 123ms, wal.commit 1ms, bucket.confirm 241ms)"
+    },
+    {
+      "at": "01:33:59.409Z",
+      "span": "Session.next_tool",
+      "ms": 406,
+      "layer": "kernel",
+      "detail": "Calling -> Acting (handler 16ms, bucket.confirm 389ms)"
+    },
+    {
+      "at": "01:33:59.820Z",
+      "span": "wasm computer_door answered",
+      "ms": 926,
+      "layer": "wasm",
+      "detail": "Runs sandbox process inside Tensorlake"
+    },
+    {
+      "at": "01:34:00.059Z",
+      "span": "door tensorlake_process POST 200",
+      "ms": 418,
+      "layer": "door",
+      "detail": "sandbox.tensorlake.ai/api/v1/ with sealed tensorlake_process_key"
+    },
+    {
+      "at": "01:34:00.759Z",
+      "span": "Session.tool_done_again",
+      "ms": 260,
+      "layer": "kernel",
+      "detail": "Acting -> Thinking (tool output committed to immutable Turn log)"
+    },
+    {
+      "at": "01:34:01.107Z",
+      "span": "wasm turn_runner answered",
+      "ms": 3065,
+      "layer": "wasm",
+      "detail": "Model chooses the unikon tool"
+    },
+    {
+      "at": "01:34:01.428Z",
+      "span": "door openrouter POST 200",
+      "ms": 2490,
+      "layer": "door",
+      "detail": "Model returns unikon tool call"
+    },
+    {
+      "at": "01:34:04.187Z",
+      "span": "Session.answered_tools",
+      "ms": 242,
+      "layer": "kernel",
+      "detail": "Thinking -> Calling (handler 9ms, bucket.confirm 232ms)"
+    },
+    {
+      "at": "01:34:04.196Z",
+      "span": "Session.next_tool",
+      "ms": 404,
+      "layer": "kernel",
+      "detail": "Calling -> Connecting (handler 17ms, wal.commit 1ms, bucket.confirm 386ms)"
+    },
+    {
+      "at": "01:34:04.775Z",
+      "span": "wasm unikon_door answered",
+      "ms": 8233,
+      "layer": "wasm",
+      "detail": "Calls https://unikon.dev/mcp to operate on apps (including Seed itself)"
+    },
+    {
+      "at": "01:34:05.097Z",
+      "span": "door unikon POST 200 / 202 / 200",
+      "ms": 4515,
+      "layer": "door",
+      "detail": "MCP handshake + move request with sealed unikon_mcp_token"
+    },
+    {
+      "at": "01:34:06.581Z",
+      "span": "Briefing.archive_briefing",
+      "ms": 231,
+      "layer": "kernel",
+      "detail": "Self-modification/self-operation: Seed's own Briefing record transitioned inside Temper V2"
+    },
+    {
+      "at": "01:34:13.030Z",
+      "span": "Session.tool_answered",
+      "ms": 294,
+      "layer": "kernel",
+      "detail": "Connecting -> Thinking (handler 16ms, bucket.confirm 278ms)"
+    }
+  ]
+}
